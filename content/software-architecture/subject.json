@@ -1,0 +1,216 @@
+
+{
+  "id": "software-architecture",
+  "title": "Software Architecture",
+  "version": 4,
+  "assets": [
+    "assets/android-modules.svg",
+    "assets/cqrs.svg",
+    "assets/data-ownership.svg",
+    "assets/dependency-rule.svg",
+    "assets/deployment.svg",
+    "assets/modular-boundaries.svg",
+    "assets/offline-first.svg",
+    "assets/outbox.svg",
+    "assets/publish-subscribe.svg",
+    "assets/saga.svg",
+    "assets/seven-dimensions.svg",
+    "assets/strangler.svg",
+    "assets/topology.svg"
+  ],
+  "path": [
+    {
+      "id": "architecture-foundations",
+      "title": "Architecture Foundations and Topology",
+      "description": "The seven dimensions, then topology in Java backends and Android apps.",
+      "icon": "ic_nodes",
+      "topics": [
+        {
+          "id": "arch-01",
+          "title": "Introduction to Software Architecture",
+          "file": "learn/01-introduction-to-software-architecture.md",
+          "relatedQuizId": "quiz-intro-architecture",
+          "relatedExtraIds": [
+            "hexagonal-onion-clean",
+            "original-readings"
+          ]
+        },
+        {
+          "id": "arch-02",
+          "title": "The Seven Architecture Dimensions",
+          "file": "learn/02-seven-architecture-dimensions.md",
+          "relatedQuizId": "quiz-architecture-dimensions",
+          "relatedExtraIds": [
+            "ecommerce-seven-dimensions",
+            "hexagonal-onion-clean"
+          ]
+        },
+        {
+          "id": "arch-03",
+          "title": "Topology in Java: Monoliths",
+          "file": "learn/03-topology-monoliths.md",
+          "relatedQuizId": "quiz-topology-monoliths",
+          "relatedExtraIds": [
+            "one-store-three-topologies"
+          ]
+        },
+        {
+          "id": "arch-04",
+          "title": "Topology in Java: Services and Distribution",
+          "file": "learn/04-topology-services-and-distribution.md",
+          "relatedQuizId": "quiz-topology-services",
+          "relatedExtraIds": [
+            "one-store-three-topologies",
+            "distributed-monolith"
+          ]
+        },
+        {
+          "id": "arch-05",
+          "title": "Topology on Android",
+          "file": "learn/05-topology-android.md",
+          "relatedQuizId": "quiz-topology-android",
+          "relatedExtraIds": [
+            "modularizing-a-study-app"
+          ]
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "one-store-three-topologies",
+      "title": "One Store, Three Topologies",
+      "summary": "A store moves from a layered monolith to modules and one service. See what triggered each step and what went wrong.",
+      "type": "USE_CASE",
+      "tags": [
+        "Topology",
+        "Migration",
+        "ADR"
+      ],
+      "tier": "CORE",
+      "unlockAfterPathId": "architecture-foundations",
+      "externalUrl": null,
+      "file": "extra/one-store-three-topologies.md"
+    },
+    {
+      "id": "ecommerce-seven-dimensions",
+      "title": "E-commerce in Seven Dimensions",
+      "summary": "One platform described decision by decision, with the reason and the cost of each.",
+      "type": "USE_CASE",
+      "tags": [
+        "Dimensions",
+        "Trade-offs"
+      ],
+      "tier": "CORE",
+      "unlockAfterPathId": "architecture-foundations",
+      "externalUrl": null,
+      "file": "extra/ecommerce-seven-dimensions.md"
+    },
+    {
+      "id": "modularizing-a-study-app",
+      "title": "Modularizing a Study App",
+      "summary": "A step-by-step path from a single app module to feature and core modules.",
+      "type": "USE_CASE",
+      "tags": [
+        "Android",
+        "Gradle",
+        "Modules"
+      ],
+      "tier": "CORE",
+      "unlockAfterPathId": "architecture-foundations",
+      "externalUrl": null,
+      "file": "extra/modularizing-a-study-app.md"
+    },
+    {
+      "id": "distributed-monolith",
+      "title": "The Distributed Monolith",
+      "summary": "Services that must move together. Learn the symptoms and the ways out.",
+      "type": "CURIOSITY",
+      "tags": [
+        "Microservices",
+        "Coupling",
+        "Conway"
+      ],
+      "tier": "FREE",
+      "unlockAfterPathId": null,
+      "externalUrl": null,
+      "file": "extra/distributed-monolith.md"
+    },
+    {
+      "id": "hexagonal-onion-clean",
+      "title": "Hexagonal, Onion and Clean",
+      "summary": "Where three related architectures came from and what they share.",
+      "type": "HISTORY",
+      "tags": [
+        "Hexagonal",
+        "Onion",
+        "Clean"
+      ],
+      "tier": "FREE",
+      "unlockAfterPathId": null,
+      "externalUrl": null,
+      "file": "extra/hexagonal-onion-clean.md"
+    },
+    {
+      "id": "original-readings",
+      "title": "Original Readings",
+      "summary": "The articles behind the ideas in this subject.",
+      "type": "EXTERNAL_LINK",
+      "tags": [
+        "Articles",
+        "Reference"
+      ],
+      "tier": "FREE",
+      "unlockAfterPathId": null,
+      "externalUrl": "https://alistaircockburn.com/Articles/Hexagonal-Architecture",
+      "file": "extra/original-readings.md"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-intro-architecture",
+      "title": "Introduction to Software Architecture",
+      "relatedPathId": "architecture-foundations",
+      "questionCount": 6,
+      "timeLimitMinutes": 7,
+      "passPercentage": 70,
+      "file": "quiz/intro-architecture-quiz.md"
+    },
+    {
+      "id": "quiz-architecture-dimensions",
+      "title": "Architecture Dimensions Classification",
+      "relatedPathId": "architecture-foundations",
+      "questionCount": 7,
+      "timeLimitMinutes": 8,
+      "passPercentage": 70,
+      "file": "quiz/architecture-dimensions-quiz.md"
+    },
+    {
+      "id": "quiz-topology-monoliths",
+      "title": "Topology in Java: Monoliths",
+      "relatedPathId": "architecture-foundations",
+      "questionCount": 6,
+      "timeLimitMinutes": 7,
+      "passPercentage": 70,
+      "file": "quiz/topology-monoliths-quiz.md"
+    },
+    {
+      "id": "quiz-topology-services",
+      "title": "Topology in Java: Services and Distribution",
+      "relatedPathId": "architecture-foundations",
+      "questionCount": 6,
+      "timeLimitMinutes": 7,
+      "passPercentage": 70,
+      "file": "quiz/topology-services-quiz.md"
+    },
+    {
+      "id": "quiz-topology-android",
+      "title": "Topology on Android",
+      "relatedPathId": "architecture-foundations",
+      "questionCount": 6,
+      "timeLimitMinutes": 7,
+      "passPercentage": 70,
+      "file": "quiz/topology-android-quiz.md"
+    }
+  ]
+}
