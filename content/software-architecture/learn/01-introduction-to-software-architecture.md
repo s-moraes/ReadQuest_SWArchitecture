@@ -147,15 +147,17 @@ of structural decisions.
 
 | Dimension | Central question |
 |---|---|
-| Topology and decomposition | How is the system divided? |
+| Topology and decomposition | How is the application logically structured? |
+| Deployment and distribution topology | How are application components packaged, executed, distributed, and operated? |
 | Internal organization | How is code structured and dependent? |
 | Communication and integration | How do components interact? |
 | Data and persistence | How is data owned and kept consistent? |
 | Processing and control flow | How are operations executed? |
 | Presentation and interaction | How do users and consumers use it? |
-| Deployment and infrastructure | How is it run and operated? |
 
-The next lesson explores each of these in turn.
+Dimension 1 covers **logical decomposition** (how the application is
+divided), while Dimension 2 covers its **runtime and deployment
+arrangement**. The next lesson explores each of these in turn.
 
 ### Lenses, not boxes
 
@@ -230,3 +232,12 @@ recording.
 - One system combines choices from several dimensions.
 - Styles, patterns, principles, tactics and technologies differ.
 - Conclusions about a codebase need evidence.
+
+---
+
+## References
+
+- **Bass, Clements and Kazman** — *Software Architecture in Practice* (Addison-Wesley, 4th ed., 2021). [SEI / Book page](https://www.sei.cmu.edu/library/software-architecture-in-practice-4th-edition/)
+- **Ralph Johnson and Martin Fowler** — Martin Fowler, [Who Needs an Architect?](https://martinfowler.com/ieeeSoftware/whoNeedsArchitect.pdf) (*IEEE Software*, 2003) and [Software Architecture Guide](https://martinfowler.com/architecture/).
+- **ISO/IEC 25010:2023** — *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model*. [ISO standard](https://www.iso.org/standard/78176.html)
+- **Architecture Decision Records (ADR)** — Michael Nygard, [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) (2011).

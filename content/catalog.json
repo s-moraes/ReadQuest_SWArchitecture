@@ -1,11 +1,11 @@
 {
-  "version": 4,
+  "version": 6,
   "subjects": [
     {
       "id": "software-architecture",
       "title": "Software Architecture",
       "description": "The seven dimensions, then topology in Java backends and Android apps.",
-      "version": 4,
+      "version": 6,
       "path": "content/software-architecture/subject.json"
     }
   ]

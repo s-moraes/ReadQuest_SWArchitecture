@@ -145,3 +145,25 @@ Using PostgreSQL and Hibernate requires Kubernetes orchestration.
 
 ### Explanation
 Topology and deployment are separate dimensions. A single Spring Boot app in a Docker container is still a **monolith** (topology) with a **containerized** deployment model—Docker does not imply microservices, Kubernetes, or Serverless.
+
+===
+
+## Q8
+A monolithic Java application runs three replicated instances behind a load balancer. The instances are deployed on separate nodes and use a remote database and message broker. The application is still built and released as one application.
+
+How should this system be classified?
+
+### Option A [CORRECT]
+Monolithic application topology, multi-instance and multi-node deployment, network-distributed runtime.
+
+### Option B
+Microservices, because it runs on multiple nodes.
+
+### Option C
+Modular monolith, because it uses a load balancer.
+
+### Option D
+Serverless, because the instances are replicated.
+
+### Explanation
+The application remains monolithic because its functionality is built and released as one application. Replication, multiple nodes, a load balancer, and remote infrastructure describe deployment and distribution characteristics; they do not independently change the application's decomposition style.

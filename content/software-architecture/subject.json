@@ -2,7 +2,7 @@
 {
   "id": "software-architecture",
   "title": "Software Architecture",
-  "version": 4,
+  "version": 6,
   "assets": [
     "assets/android-modules.svg",
     "assets/cqrs.svg",
@@ -180,7 +180,7 @@
       "id": "quiz-architecture-dimensions",
       "title": "Architecture Dimensions Classification",
       "relatedPathId": "architecture-foundations",
-      "questionCount": 7,
+      "questionCount": 8,
       "timeLimitMinutes": 8,
       "passPercentage": 70,
       "file": "quiz/architecture-dimensions-quiz.md"

@@ -8,13 +8,13 @@ brings a cost.
 
 | Dimension | Decision | Why | Cost |
 |---|---|---|---|
-| Topology | Microservices | Teams release alone | Operations |
+| Topology and decomposition | Microservices | Teams release alone | Operations |
+| Deployment and distribution topology | Containerized services distributed across multiple nodes on AWS | Scale per service | Platform skills |
 | Internal | Clean Architecture | Testable rules | Indirection |
 | Communication | REST and events | Queries and reactions | Two styles |
 | Data | Database per service | Clear ownership | No global join |
 | Processing | CQRS and saga | Busy reads, long flows | Delay, undo logic |
 | Presentation | MVC | Server-rendered admin | Coupled views |
-| Deployment | Containers on AWS | Scale per service | Platform skills |
 
 ---
 

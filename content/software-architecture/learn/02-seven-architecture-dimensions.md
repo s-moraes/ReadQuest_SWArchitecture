@@ -8,38 +8,121 @@ evidence to search for in a repository.
 
 ## 1. Topology and decomposition
 
-**How is the system divided into architectural units?**
+**How is the application logically structured?**
 
-This is the high-level structure: applications, modules, services,
-processes and deployment boundaries.
+This is the logical structure: applications, modules, and services. It
+describes how an application or system is divided into architectural
+units, not where those units run at runtime.
 
 | Style | Characteristic |
 |---|---|
-| Monolith | One application built and deployed as a whole |
-| Modular monolith | One deployable with explicit module boundaries |
-| Microservices | Autonomous, independently deployable services |
-| SOA | Services exposing business capabilities to integrate |
-| Distributed system | Processes or machines cooperating |
+| Monolith | One application whose functionality is built and released as a unit; its runtime may still have multiple instances or supporting processes |
+| Modular monolith | One application released as a unit, with explicit internal module boundaries |
+| Microservices | Autonomous services designed to be independently deployable around business capabilities |
+| SOA | Services exposing business capabilities for integration and reuse across applications or an organization |
+
+SOA and microservices are not always cleanly separable by a single
+technical property; their scope, governance, integration approach and
+goals are typical distinctions rather than universal rules.
 
 ![Modular monolith compared with microservices](../assets/topology.svg)
 
 Two common confusions:
 
-- **Monolith is not the opposite of distributed.** A monolith that uses
-  external queues and services is part of a distributed system.
+- **Monolith is not the opposite of distributed.** A monolithic
+  application can be one part of a distributed system when it interacts
+  with remote workers, databases, caches, brokers or external services.
 - **Modular is not distributed.** Modules can have strong boundaries and
   still run in the same process.
 
+The key distinction: **decomposition** describes logical structure;
+**distribution** describes physical and runtime arrangement. Be precise
+about whether a statement describes the **application** or the
+**overall system**.
+
 **In the repository, check:**
 
-- How many applications or executables are there?
-- What is deployed separately?
+- How many applications or executable entry points are there?
+- Are there separate build artifacts and independent release pipelines?
 - Are module boundaries explicit and enforced?
-- Which external services does the system need?
 
 ---
 
-## 2. Internal organization and dependencies
+## 2. Deployment and distribution topology
+
+**How are application components packaged, executed, distributed and operated?**
+
+This dimension describes runtime and operational characteristics as a
+set of **classification axes**, not as a flat list of competing
+architecture styles.
+
+| Axis | Typical options | What it describes |
+|---|---|---|
+| Process topology | Single-process, multi-process | Whether runtime components execute in one OS process or in separate processes |
+| Distribution | Co-located, network-distributed | Whether cooperating components communicate across a network boundary; co-located processes may still communicate through IPC |
+| Node topology | Single-node, multi-node | Whether runtime instances or components run on one host or multiple hosts |
+| Instance topology | Single instance, replicated instances | Whether one or multiple copies of an application or service are running |
+| Packaging | Native executable, JAR/WAR, container image, function package | How software is packaged for execution |
+| Execution / operating model | Self-managed process, orchestrated container, managed platform, serverless function | Who or what manages runtime provisioning, scaling and execution |
+| Orchestration / platform | Kubernetes, ECS, Nomad, none | Tooling that schedules, deploys and supervises workloads |
+| Infrastructure location | On-premises, cloud, hybrid | Where infrastructure and managed dependencies run |
+| Scaling | Vertical, horizontal | Whether capacity is increased within a node or by adding instances/nodes |
+| Availability arrangement | Single instance, redundant instances, multi-zone, multi-region | How the deployment handles instance, node or location failures |
+
+These axes are not mutually exclusive and are not an exhaustive list of
+deployment technologies. A service can run as multiple containerized
+processes across several nodes, with horizontal replication across
+availability zones. These are simultaneous characteristics of one
+deployment, not competing architecture styles.
+
+### Decomposition and deployment examples
+
+| Decomposition style | Possible deployment arrangements |
+|---|---|
+| Monolith | One process on one node; replicated application instances behind a load balancer; application plus separate worker processes |
+| Modular monolith | One process containing all modules; replicated application instances, each containing the same module set |
+| Microservices | Independently deployable services running as separate processes, containers or managed workloads across one or more nodes |
+| SOA | Cooperating services deployed on shared or separate infrastructure, often integrated across organizational systems |
+
+These are examples, not mandatory mappings. A decomposition style does
+not prescribe a unique process, node, packaging or infrastructure
+arrangement.
+
+A modular monolith can have multiple deployed instances behind a load
+balancer without splitting its internal modules into independently
+deployable services. Similarly, a multi-process application on one host
+is not necessarily network-distributed; it may use local IPC. Whether
+the **overall system** is distributed depends on its runtime components
+and network boundaries, not merely on the application's decomposition
+label.
+
+![A load balancer in front of two containers](../assets/deployment.svg)
+
+In this example, replicated containers handle traffic behind a load
+balancer, while the single database can still be a point of failure.
+Containerization is a packaging and runtime choice, not evidence that an
+application is a microservice.
+
+**Serverless** is an execution and operating model, not a decomposition
+style. It can host functions, services or parts of an application.
+
+**In the repository, check:**
+
+- Application modules and executable entry points indicate application decomposition.
+- Separate build artifacts and independent release pipelines may indicate independent deployability.
+- Dockerfiles and container manifests indicate packaging.
+- Kubernetes, ECS or Nomad manifests indicate orchestration and platform configuration.
+- Replica counts, load balancers and autoscaling configuration indicate instance and scaling arrangements.
+- Host, network, service-discovery and infrastructure configuration indicate runtime distribution.
+- External databases, brokers, caches and APIs indicate dependencies; check whether they are local or network-accessed before claiming network distribution.
+
+Repository files alone do not always prove the running production
+topology. Deployment configuration, operational documentation and
+runtime evidence may be needed.
+
+---
+
+## 3. Internal organization and dependencies
 
 **How is the code structured, and which way do dependencies point?**
 
@@ -88,7 +171,7 @@ class SqlOrderRepository(
 
 ---
 
-## 3. Communication and integration
+## 4. Communication and integration
 
 **How do components interact?**
 
@@ -126,7 +209,7 @@ background work.
 
 ---
 
-## 4. Data and persistence
+## 5. Data and persistence
 
 **How is data organized, accessed, shared and kept consistent?**
 
@@ -159,7 +242,7 @@ with access control can also enforce ownership.
 
 ---
 
-## 5. Processing and control flow
+## 6. Processing and control flow
 
 **How are operations and business processes executed?**
 
@@ -200,7 +283,7 @@ already have seen the intermediate state.
 
 ---
 
-## 6. Presentation and interaction
+## 7. Presentation and interaction
 
 **How is the interface organized, and how do consumers use the system?**
 
@@ -236,48 +319,17 @@ a REST API whose backend uses Hexagonal Architecture.
 
 ---
 
-## 7. Deployment and infrastructure
-
-**How is the system run, scaled and operated?**
-
-| Aspect | Examples |
-|---|---|
-| Execution | Processes, managed functions |
-| Packaging | JAR, binary, container, function |
-| Infrastructure | On-premises, cloud, hybrid |
-| Orchestration | Kubernetes, ECS, Nomad |
-| Scalability | Vertical, horizontal |
-| Availability | Instances, availability zones |
-
-![A load balancer in front of two containers](../assets/deployment.svg)
-
-A monolith can run as several containers. Copying instances changes how
-it scales, not how it is divided. In this example, the single database
-can still be a point of failure.
-
-Serverless describes how code is executed and operated. It does not, by
-itself, define the system's architecture.
-
-**In the repository, check:**
-
-- Are there Dockerfiles or cloud configuration files?
-- How are environments and secrets configured?
-- What does the CI/CD pipeline deploy, and how is it rolled back?
-- Which logs, metrics and traces are available?
-
----
-
 ## Putting it together
 
 | Dimension | Example decision for an online store |
 |---|---|
-| Topology | Microservices |
+| Topology and decomposition | Microservices |
+| Deployment and distribution topology | Containerized, replicated across multiple nodes in the cloud |
 | Internal organization | Clean Architecture per service |
 | Communication | REST and events |
 | Data | Database per service |
 | Processing | CQRS and saga |
 | Presentation | MVC |
-| Deployment | Containers on a cloud provider |
 
 When analyzing a real repository, go dimension by dimension and record:
 

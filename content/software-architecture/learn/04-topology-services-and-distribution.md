@@ -10,8 +10,9 @@ run separately, and the network becomes part of the design.
 
 ## Microservices
 
-Small services built around business capabilities, each deployed
-independently and owning its data.
+Small services built around business capabilities, each designed to be
+deployed independently and owning its data. Containers or network calls
+alone do not make a system microservices.
 
 ```text
 store/
@@ -172,17 +173,21 @@ configuration (such as Apache Camel routes) and canonical data models.
 
 ## Distributed systems and serverless
 
-Any system whose parts cooperate over a network is distributed. That
-includes a monolith with a separate **worker**, a broker or a cache.
+A system is network-distributed when cooperating runtime components
+communicate across a network boundary. A monolithic application can be
+one part of a distributed system when it works with a remote **worker**,
+database, broker or cache.
 
 | Shape | Java example |
 |---|---|
-| Web app plus worker | Two processes from one codebase |
-| Replicated monolith | Instances behind a load balancer |
+| Web app plus worker | Two processes from one codebase (co-located via IPC or network-distributed across hosts) |
+| Replicated monolith | Multiple instances behind a load balancer; still monolithic in decomposition |
 | Managed function | Quarkus on AWS Lambda |
 
-Serverless is mainly an execution and operating model. It can host one
-function or a whole application. With `quarkus-amazon-lambda`:
+Running multiple processes on one host does not automatically establish
+network distribution. Serverless is mainly an execution and operating
+model, not a decomposition style—it can host functions, services or
+parts of an application. With `quarkus-amazon-lambda`:
 
 ```java
 public class ReceiptHandler
